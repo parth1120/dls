@@ -1,4 +1,4 @@
-# Turbo UI — Interview Prep Notes
+# dls UI — Interview Prep Notes
 
 > DLS's internal React component design system (`@cspl/*`). This doc explains the project core: architecture, patterns, build/release pipeline, and likely interview questions.
 
@@ -6,7 +6,7 @@
 
 ## 1. What This Project Is (30-second pitch)
 
-Turbo UI is DLS's **design system monorepo** — a library of 224+ React components published as **individually versioned npm packages** under the `@cspl/*` scope to a private Google Artifact Registry. Consuming apps install only the components they need (`npm install @cspl/button`), so they pull minimal code instead of one giant bundle.
+dls UI is DLS's **design system monorepo** — a library of 224+ React components published as **individually versioned npm packages** under the `@cspl/*` scope to a private Google Artifact Registry. Consuming apps install only the components they need (`npm install @cspl/button`), so they pull minimal code instead of one giant bundle.
 
 Built with: **React 18 + TypeScript + Tailwind CSS v4 + CVA**, orchestrated by **Lerna + npm workspaces**, documented in **Storybook 9**, visually tested with **Chromatic**.
 
@@ -15,7 +15,7 @@ Built with: **React 18 + TypeScript + Tailwind CSS v4 + CVA**, orchestrated by *
 ## 2. Monorepo Architecture
 
 ```
-turbo-ui/
+dls-ui/
 ├── packages/
 │   ├── components/[name]/   ← 224 component packages, each independently published
 │   └── theme/               ← shared foundation: design tokens, icons, Tailwind config
@@ -84,7 +84,7 @@ const buttonStyles = cva("base-classes", {
 
 ### 4.2 The `cn` utility (`utils/cn/index.ts`) — KEY DIFFERENTIATOR
 
-Plain `clsx` joins class strings. But two conflicting Tailwind classes (`bg-red-500 bg-blue-500`) both survive — last one *should* win. `tailwind-merge` resolves that. Turbo UI extends it to understand DLS's custom tokens:
+Plain `clsx` joins class strings. But two conflicting Tailwind classes (`bg-red-500 bg-blue-500`) both survive — last one *should* win. `tailwind-merge` resolves that. dls UI extends it to understand DLS's custom tokens:
 
 ```ts
 const isCustomFontSize = (v) => /^fs-\d+$/.test(v);   // text-fs-130
@@ -191,7 +191,7 @@ Conventional commit (feat:/fix:)
 - `includeDependents: true` — bump downstream consumers automatically
 - `ignoreChanges` — test/stories/changelog edits don't trigger version bumps
 - Allowed version branches: `feature/*`, `develop`, `beta`, `rc`, `fix/*`
-- Registry: `https://asia-south1-npm.pkg.dev/bikes-272910/turbo-ui/` (restricted access)
+- Registry: `https://asia-south1-npm.pkg.dev/bikes-272910/dls-ui/` (restricted access)
 - Dist tags supported: `latest`, `beta`, `rc`
 
 **Release variants:** `release:auto`, `release:beta`, `release:rc` (validate → changelog → build → version bump → publish).
@@ -247,4 +247,4 @@ A: Enforced threshold + small focused components + headless logic isolated for e
 
 ## 11. One-liner Summary (memorize this)
 
-> "Turbo UI is DLS's design-system monorepo — 224 independently-versioned `@cspl/*` React packages built with TypeScript, Tailwind v4 tokens, and CVA. Lerna + conventional commits automate per-package versioning and publishing to a private GCP registry. Key patterns: CVA for type-safe variants, a custom `cn` (clsx + extended tailwind-merge) that understands `lego-*` semantic tokens, and headless `*-core` components for reusable accessibility logic."
+> "dls UI is DLS's design-system monorepo — 224 independently-versioned `@cspl/*` React packages built with TypeScript, Tailwind v4 tokens, and CVA. Lerna + conventional commits automate per-package versioning and publishing to a private GCP registry. Key patterns: CVA for type-safe variants, a custom `cn` (clsx + extended tailwind-merge) that understands `lego-*` semantic tokens, and headless `*-core` components for reusable accessibility logic."
